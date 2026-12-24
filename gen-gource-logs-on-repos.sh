@@ -21,12 +21,11 @@ while true; do
     
     # Check if the response contains repositories
     echo $response
-    if [[ $response == "[ \n ]" ]]; then
+    repo_names=$(echo "$response" | jq -r '.[] | .name')
+    if [[ -z $repo_names ]]; then
         echo "No more repositories found."
         break
     fi
-    
-    repo_names=$(echo "$response" | jq -r '.[] | .name')
 
     for repo in $repo_names; do
         echo "Processing repository: $repo"
@@ -38,7 +37,7 @@ while true; do
         cd $repo
         git pull
         cd ..
-        gource --output-custom-log "$GOURCE_LOG_LOC/pecos_${repo}.log" $1/$repo
+        gource --output-custom-log "$GOURCE_LOG_LOC/pecos_${repo}.log" "$repo"
         sed -i -r -E "s#(.+)\|#\1|/$repo#" "$GOURCE_LOG_LOC/pecos_${repo}.log"
 
     done

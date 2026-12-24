@@ -22,12 +22,11 @@ while true; do
     
     # Check if the response contains repositories
     echo $response
-    if [[ $response == "[ ]" ]]; then
+    repo_names=$(echo "$response" | jq -r '.[] | .name')
+    if [[ -z $repo_names ]]; then
         echo "No more repositories found."
         break
     fi
-    
-    repo_names=$(echo "$response" | jq -r '.[] | .name')
 
     for repo in $repo_names; do
         echo "Processing repository: $repo"
