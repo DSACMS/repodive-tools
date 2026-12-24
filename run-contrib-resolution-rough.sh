@@ -25,6 +25,6 @@ for REPO_DIR in */ ; do
         fi
         
         # Return to the base directory
-        cd "$1" || exit
+        cd .. || exit
     fi
 done
