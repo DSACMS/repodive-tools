@@ -210,9 +210,9 @@ def analyze(github_repo: str) -> dict:
 
     bump_counts = {"major": 0, "minor": 0, "patch": 0, "none": 0, "unparseable": 0}
     for r in published_sorted:
-        if r["bump_type"] is None:
+        if r["semver"] is None:
             bump_counts["unparseable"] += 1
-        else:
+        elif r["bump_type"] is not None:
             bump_counts[r["bump_type"]] += 1
 
     prerelease_count = sum(1 for r in enriched if r["is_prerelease"])
